@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Leads Management</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<main class="container">
+		<h1>Leads Management</h1>
+		<div id="auth" class="card">
+			<div id="userInfo">
+				<span id="userLabel">Not signed in</span>
+				<button id="signInBtn">Sign in with Google</button>
+				<button id="signOutBtn" class="hidden">Sign out</button>
+			</div>
+			<p style="color:#6b7280;margin-top:8px;font-size:13px">Optional: sign in to store leads per account (Firebase)</p>
+		</div>
+		<section class="card">
+			<h2>Add / Edit Lead</h2>
+			<form id="leadForm">
+				<div class="row">
+					<label>Name</label>
+					<input type="text" id="name" required />
+				</div>
+
+				<div class="row">
+					<label>Instagram URL or Username</label>
+					<input type="text" id="instagram" placeholder="instagram.com/username or @username" required />
+				</div>
+
+				<div class="row">
+					<label>Source</label>
+					<select id="sourceSelect">
+						<option value="Instagram">Instagram</option>
+						<option value="Facebook">Facebook</option>
+						<option value="Referral">Referral</option>
+						<option value="Other">Other</option>
+						<option value="__add_new__">Add new source...</option>
+					</select>
+					<input type="text" id="newSource" class="hidden" placeholder="New source" />
+				</div>
+
+				<div id="customFields">
+					<label>Custom Q/A fields</label>
+					<div id="customList"></div>
+					<button type="button" id="addCustom">+ Add question</button>
+				</div>
+
+				<div class="row actions">
+					<button type="submit" id="saveBtn">Save Lead</button>
+					<button type="button" id="clearBtn">Clear</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="card">
+			<h2>Leads</h2>
+			<div class="toolbar">
+				<button id="exportBtn">Export JSON</button>
+				<input type="file" id="importFile" accept="application/json" />
+				<button id="clearAll">Clear All</button>
+			</div>
+			<ul id="leadsList" class="list"></ul>
+		</section>
+	</main>
+
+	<!-- Firebase config: replace `null` with your config object or leave null to use localStorage fallback -->
+	<script>
+		window.FIREBASE_CONFIG = null; // e.g. { apiKey: "...", authDomain: "...", projectId: "...", ... }
+	</script>
+	<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+	<script src="app.js"></script>
+</body>
+</html>
